@@ -53,10 +53,6 @@
       <input id="decaySlider" type="range" min="0" max="100" value="35" />
       <span id="decayLabel">0.000 %/s</span>
     </label>
-    <label id="initToggle">
-      <input id="initiatorsEnabled" type="checkbox" checked />
-      Initiators
-    </label>
     <button id="fireBtn">Fire</button>
     <button id="resetBtn" class="secondary">Reset</button>
   </div>
@@ -68,7 +64,8 @@
   <script type="importmap">
   {
     "imports": {
-      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "cannon-es": "https://esm.sh/cannon-es@0.20.0"
     }
   }
   </script>
