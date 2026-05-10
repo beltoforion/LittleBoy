@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Little Boy – Chain Reaction Applet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #111; color: #eee;
+    font-family: system-ui, sans-serif; overflow: hidden; }
+  #stage { position: absolute; inset: 0; }
+  #stage canvas { display: block; }
+
+  #ui {
+    position: absolute; top: 12px; left: 12px; right: 12px;
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    background: rgba(0,0,0,0.55); padding: 10px 14px; border-radius: 8px;
+    backdrop-filter: blur(4px);
+  }
+  #ui h1 { font-size: 14px; margin: 0 12px 0 0; font-weight: 600; letter-spacing: 0.5px; }
+  #ui label { font-size: 12px; opacity: 0.8; }
+  #ui input[type="range"] { vertical-align: middle; width: 180px; }
+  #ui button {
+    background: #1f6feb; color: #fff; border: 0; padding: 6px 14px;
+    border-radius: 4px; cursor: pointer; font-size: 13px;
+  }
+  #ui button.secondary { background: #444; }
+  #ui button:disabled { opacity: 0.5; cursor: not-allowed; }
+  #decayLabel { display: inline-block; min-width: 80px; text-align: right;
+    font-variant-numeric: tabular-nums; }
+  #initToggle { display: flex; align-items: center; gap: 4px; font-size: 12px; }
+
+  #status {
+    position: absolute; bottom: 16px; left: 0; right: 0;
+    text-align: center; font-size: 14px; pointer-events: none;
+  }
+  #result {
+    position: absolute; top: 40%; left: 0; right: 0;
+    text-align: center; font-size: 32px; font-weight: 600;
+    pointer-events: none; text-shadow: 0 2px 8px #000;
+  }
+  #hint {
+    position: absolute; bottom: 4px; right: 8px; font-size: 11px;
+    opacity: 0.5; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div id="stage"></div>
+
+  <div id="ui">
+    <h1>Little Boy – Chain Reaction</h1>
+    <label>Spontaneous fission:
+      <input id="decaySlider" type="range" min="0" max="100" value="35" />
+      <span id="decayLabel">0.000 %/s</span>
+    </label>
+    <label id="initToggle">
+      <input id="initiatorsEnabled" type="checkbox" checked />
+      Initiators
+    </label>
+    <button id="fireBtn">Fire</button>
+    <button id="resetBtn" class="secondary">Reset</button>
+  </div>
+
+  <div id="result"></div>
+  <div id="status"></div>
+  <div id="hint">drag = rotate · wheel = zoom</div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="./littleboy.js"></script>
+</body>
+</html>
